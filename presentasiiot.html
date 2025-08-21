@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Penilaian MBKM Mandiri</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Base styles for the body */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #1e293b;
+            color: #f8fafc;
+            line-height: 1.6;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        /* Styles for the main form container */
+        .card {
+            background-color: #334155;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            max-width: 900px;
+            width: 100%;
+            border: 2px solid #2dd4bf;
+            z-index: 10;
+        }
+
+        /* Styles for the header titles */
+        header h1 {
+            font-size: 2.5rem;
+            color: #f0f9ff;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        /* Styles for the header paragraph */
+        header p {
+            text-align: center;
+            color: #cbd5e1;
+            margin-top: 0;
+            font-style: italic;
+        }
+
+        /* Styles for the student info section */
+        .info-mahasiswa {
+            background-color: #1e293b;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 25px;
+            border: 1px solid #2dd4bf;
+            color: #f8fafc;
+        }
+
+        .info-mahasiswa p {
+            margin: 8px 0;
+            font-weight: bold;
+        }
+
+        /* Styles for the assessment table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            font-size: 1rem;
+            background-color: #273444;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        /* Styles for table headers and cells */
+        th, td {
+            border: 1px solid #475569;
+            padding: 15px;
+            text-align: left;
+            color: #e2e8f0;
+        }
+
+        /* Specific styles for table headers */
+        th {
+            background-color: #4a5568;
+            font-weight: 600;
+            color: #f0f9ff;
+        }
+
+        /* Styles for even rows in the table body */
+        tbody tr:nth-child(even) {
+            background-color: #2d3748;
+        }
+        
+        /* Styles for input and message container */
+        .input-container {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        /* Styles for number and text inputs */
+        input[type="number"], input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            box-sizing: border-box;
+            border: 1px solid #475569;
+            border-radius: 6px;
+            background-color: #334155;
+            color: #e2e8f0;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        
+        /* Focus effect on inputs */
+        input:focus, select:focus {
+            border-color: #2dd4bf;
+            outline: none;
+            box-shadow: 0 0 8px rgba(45, 212, 191, 0.5);
+        }
+
+        /* Styles for input group */
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #f0f9ff;
+        }
+
+        /* Styles for button */
+        button {
+            width: 100%;
+            padding: 18px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+            background-color: #2dd4bf;
+            color: #0f172a;
+        }
+
+        button:hover {
+            background-color: #14b8a6;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Styles for the rubric table */
+        .rubrik-penilaian {
+            margin-top: 40px;
+            padding: 20px;
+            background-color: #1e293b;
+            border-radius: 8px;
+            border: 1px solid #2dd4bf;
+        }
+
+        .rubrik-penilaian h2 {
+            font-size: 1.5rem;
+            color: #f0f9ff;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .rubrik-penilaian table {
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <header>
+            <h1>FORM PENILAIAN MBKM MANDIRI</h1>
+            <p>Penilaian Pembimbing Mitra MBKM MANDIRI</p>
+            <p>PROGRAM STUDI TEKNIK KOMPUTER</p>
+        </header>
+
+        <section class="info-mahasiswa">
+            <p><strong>Nama:</strong> Wildan Ulul Aufa</p>
+            <p><strong>NIM:</strong> 221112002</p>
+            <p><strong>Program Studi:</strong> Teknik Komputer</p>
+            <p><strong>Lokasi MBKM Mandiri:</strong> Diskominfo Wonosobo</p>
+            <p><strong>Periode:</strong> 7 April 2025 s/d 7 Agustus 2025</p>
+        </section>
+
+        <form id="penilaian-form">
+            <table>
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Aspek Penilaian</th>
+                        <th>Nilai Angka (0 – 100)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1.</td>
+                        <td>Komunikasi dan koordinasi dengan mitra program</td>
+                        <td><div class="input-container"><input type="number" name="nilai_1" min="0" max="100" required></div></td>
+                    </tr>
+                    <tr>
+                        <td>2.</td>
+                        <td>Pemetaan masalah dan alternatif pemecahan masalah</td>
+                        <td><div class="input-container"><input type="number" name="nilai_2" min="0" max="100" required></div></td>
+                    </tr>
+                    <tr>
+                        <td>3.</td>
+                        <td>Perencanaan program/kegiatan</td>
+                        <td><div class="input-container"><input type="number" name="nilai_3" min="0" max="100" required></div></td>
+                    </tr>
+                    <tr>
+                        <td>4.</td>
+                        <td>Pelaksanaan program/kegiatan</td>
+                        <td><div class="input-container"><input type="number" name="nilai_4" min="0" max="100" required></div></td>
+                    </tr>
+                    <tr>
+                        <td>5.</td>
+                        <td>Ketercapaian program/kegiatan/luaran</td>
+                        <td><div class="input-container"><input type="number" name="nilai_5" min="0" max="100" required></div></td>
+                    </tr>
+                    <tr>
+                        <td>6.</td>
+                        <td>Keterlibatan secara profesional dan sosial</td>
+                        <td><div class="input-container"><input type="number" name="nilai_6" min="0" max="100" required></div></td>
+                    </tr>
+                    <tr>
+                        <td>7.</td>
+                        <td>Kemampuan kolaborasi dan kerjasama</td>
+                        <td><div class="input-container"><input type="number" name="nilai_7" min="0" max="100" required></div></td>
+                    </tr>
+                    <tr>
+                        <td>8.</td>
+                        <td>Sikap/Perilaku (Sopan santun, kepatuhan)</td>
+                        <td><div class="input-container"><input type="number" name="nilai_8" min="0" max="100" required></div></td>
+                    </tr>
+                    <tr>
+                        <td>9.</td>
+                        <td>Kedisiplinan</td>
+                        <td><div class="input-container"><input type="number" name="nilai_9" min="0" max="100" required></div></td>
+                    </tr>
+                    <tr>
+                        <td>10.</td>
+                        <td>Pengetahuan dan kemampuan teknis di bidangnya</td>
+                        <td><div class="input-container"><input type="number" name="nilai_10" min="0" max="100" required></div></td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="input-group">
+                <label for="nama_pembimbing">Nama Pembimbing</label>
+                <input type="text" id="nama_pembimbing" name="nama_pembimbing" required>
+            </div>
+            
+            <div class="input-group">
+                <label for="jabatan_pembimbing">Jabatan</label>
+                <input type="text" id="jabatan_pembimbing" name="jabatan_pembimbing" required>
+            </div>
+
+            <button type="submit" id="submitBtn">Kirim Penilaian</button>
+        </form>
+    </div>
+    
+    <div class="rubrik-penilaian">
+        <h2>Rubrik Penilaian</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Skala Penilaian</th>
+                    <th>Nilai Angka</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>A</td><td>81 - 100</td></tr>
+                <tr><td>A-</td><td>75,5 - 80,99</td></tr>
+                <tr><td>A/B</td><td>72,5 – 75,49</td></tr>
+                <tr><td>B+</td><td>69,5 – 72,49</td></tr>
+                <tr><td>B</td><td>65,76 – 69,49</td></tr>
+                <tr><td>B-</td><td>62,5 – 65,75</td></tr>
+                <tr><td>B/C</td><td>59,26 – 62,49</td></tr>
+                <tr><td>C+</td><td>55,5 – 59,25</td></tr>
+                <tr><td>C</td><td>52,76 – 55,49</td></tr>
+                <tr><td>C-</td><td>50,5 – 52,75</td></tr>
+                <tr><td>C/D</td><td>48,26 – 50,49</td></tr>
+                <tr><td>D+</td><td>40,01 – 45,49</td></tr>
+                <tr><td>D</td><td>0 - 40</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbxVJVH4UYNaanJU7QQMSTRHRLR_YArYljVb2zyds6S-6v2SlGQeprK5-fEHfRFcYXN7/exec'; // Ganti dengan URL dari Apps Script Anda
+        const form = document.getElementById('penilaian-form');
+
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Mengirim...';
+
+            const formData = new FormData(form);
+            
+            // Tambahkan data mahasiswa ke formData
+            formData.append('nama', 'Wildan Ulul Aufa');
+            formData.append('nim', '221112002');
+            formData.append('lokasi', 'Diskominfo Wonosobo');
+            formData.append('periode', '7 April 2025 s/d 7 Agustus 2025');
+
+            fetch(scriptURL, { method: 'POST', body: formData })
+                .then(response => {
+                    if (response.ok) {
+                        alert('Penilaian berhasil dikirim!');
+                        form.reset(); // Mengosongkan formulir
+                    } else {
+                        throw new Error('Gagal mengirim data.');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error!', error.message);
+                    alert('Terjadi kesalahan saat mengirim data. Silakan coba lagi.');
+                })
+                .finally(() => {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Kirim Penilaian';
+                });
+        });
+    </script>
+</body>
+</html>
